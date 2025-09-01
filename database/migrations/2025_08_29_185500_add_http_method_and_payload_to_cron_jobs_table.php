@@ -1,0 +1,30 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('cron_jobs', function (Blueprint $table) {
+            $table->string('http_method')->default('GET')->after('url'); // GET, POST, PUT, DELETE, etc.
+            $table->json('payload')->nullable()->after('http_method'); // JSON payload for the request
+            $table->json('headers')->nullable()->after('payload'); // Custom headers for the request
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('cron_jobs', function (Blueprint $table) {
+            $table->dropColumn(['http_method', 'payload', 'headers']);
+        });
+    }
+};
